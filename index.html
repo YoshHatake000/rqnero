@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RQNERO TEAM // OFFICIAL WEBSITE</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--max: min(980px, 94vw)}
+  html,body{width:100%;overflow-x:hidden;background:#e8e8e8;color:#111;font-family:'Inter',sans-serif;margin:0}
+  body{
+    background:
+      radial-gradient(60vw 30vw at 10% 0%, rgba(255,255,255,.9), transparent 60%),
+      radial-gradient(60vw 30vw at 90% 100%, rgba(180,180,180,.5), transparent 60%),
+      linear-gradient(180deg,#f2f2f2 0%, #e8e8e8 40%, #d9d9d9 100%);
+    background-attachment:fixed;background-size:cover;
+  }
+  *{box-sizing:border-box}
+  #rainCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999;opacity:.55}
+  #loader{position:fixed;inset:0;background:#f2f2f2;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;padding:20px}
+  #loader.hide{display:none}
+  .logo-spin{animation:swing 1.2s ease-in-out infinite alternate;transform-origin:center center}
+  .logo-spin-slow{animation:swing 2.2s ease-in-out infinite alternate;cursor:pointer;transform-origin:center center}
+  .logo-spin-slow:hover,.logo-spin-slow:active{animation-play-state:paused;transform:scale(1.08) rotate(0deg)}
+  @keyframes swing{0%{transform:rotate(-18deg)}100%{transform:rotate(18deg)}}
+  .bar-wrap{width:min(240px,80vw);height:10px;background:#ccc;border:1px solid #888;border-radius:20px;margin-top:16px;overflow:hidden}
+  .bar{height:100%;width:0%;background:#111}
+  .logo-circle{border-radius:50%;background:#fff;border:3px solid #111;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111;box-shadow:0 8px 25px rgba(0,0,0,.15);font-family:'Bebas Neue',sans-serif;letter-spacing:2px}
+  #main{display:none;width:100%;padding:0 0 24px 0;position:relative;z-index:1}
+  #main.show{display:block}
+  .nav{width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #ccc;border-radius:0 0 14px 14px;padding:0 clamp(10px,3vw,16px);height:52px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:clamp(15px,4vw,17px);white-space:nowrap;color:#111;font-family:'Poppins',sans-serif;letter-spacing:1px}
+  .brand span{color:#888}
+  .links{display:flex;align-items:center;gap:4px;height:100%}
+  .nav-item{position:relative;height:100%;display:flex;align-items:center}
+  .nav-item > a{display:flex;align-items:center;gap:4px;height:100%;padding:0 12px;color:#333;text-decoration:none;font-size:12px;letter-spacing:1px;cursor:pointer;white-space:nowrap;font-weight:600;font-family:'Poppins',sans-serif}
+  .nav-item > a:hover{color:#000;background:#eee}
+  .nav-drop{display:none;position:absolute;top:100%;left:0;min-width:250px;background:#fff;border:1px solid #ccc;border-radius:0 0 12px 12px;overflow:hidden;z-index:60;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+  .nav-drop.show{display:block}
+  .nav-drop a{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#111;text-decoration:none;font-size:13px;border-bottom:1px solid #eee;font-family:'Poppins',sans-serif}
+  .nav-drop a:hover{background:#f2f2f2}
+  .nav-drop small{display:block;color:#888;font-size:10px;font-family:'Inter',sans-serif}
+  .mini-logo{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;color:#fff}
+  .fb-logo{background:#1877F2}
+  .dc-logo{background:#5865F2;font-size:11px}
+  .mail-logo{background:#111;font-size:13px}
+  .burger{display:none;background:#111;color:#fff;border:none;padding:6px 11px;border-radius:8px;font-size:18px;cursor:pointer}
+  .mmenu{display:none;width:var(--max);margin:0 auto;background:#fff;border:1px solid #ccc;border-top:none;padding:6px 0;flex-direction:column;border-radius:0 0 12px 12px}
+  .mmenu.show{display:flex}
+  .m-item{border-bottom:1px solid #eee}
+  .m-item > a{display:flex;justify-content:space-between;padding:12px 18px;color:#111;text-decoration:none;font-size:14px;font-weight:700;font-family:'Poppins',sans-serif}
+  .m-drop{display:none;background:#f8f8f8;padding:8px}
+  .m-drop.show{display:block}
+  .m-drop a{display:flex;align-items:center;gap:12px;padding:12px 12px;color:#111;text-decoration:none;font-size:13px;font-family:'Poppins',sans-serif;background:#fff;border:1px solid #e5e5e5;border-radius:12px;margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+  .m-drop a:active{transform:scale(.98);background:#f0f0f0}
+  .menu-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;color:#fff;font-family:'Poppins',sans-serif;font-weight:800;letter-spacing:.5px;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+  .icon-who{background:#111}
+  .icon-bond{background:#333}
+  .icon-promise{background:#555}
+  .icon-member{background:#111}
+  .menu-text{flex:1;text-align:left;line-height:1.2}
+  .menu-text b{font-size:14px;font-weight:700;display:block;letter-spacing:.3px}
+  .menu-text small{font-size:11px;color:#888;font-family:'Inter',sans-serif}
+  .menu-arrow{font-size:14px;color:#aaa;font-weight:700}
+  .wrap{width:var(--max);margin:0 auto;padding:14px clamp(8px,2vw,12px) 0 clamp(8px,2vw,12px);text-align:center}
+  .badge-grey{display:inline-block;background:#111;color:#fff;border:1px solid #111;padding:8px 18px;border-radius:20px;font-size:clamp(11px,3.2vw,12px);letter-spacing:2px;font-weight:700;box-shadow:0 3px 12px rgba(0,0,0,.2);font-family:'Poppins',sans-serif}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,11vw,68px);line-height:.95;font-weight:400;margin:10px 0 0 0;color:#111;white-space:nowrap;letter-spacing:3px;animation:fadeInOut 2.8s ease-in-out infinite}
+  h1 span{color:#888}
+  @keyframes fadeInOut{0%{opacity:0;transform:translateY(8px) scale(.98)}25%{opacity:1;transform:translateY(0) scale(1)}75%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-6px) scale(.98)}}
+  #typing{font-size:clamp(13px,3.8vw,15px);line-height:1.5;color:#111;min-height:22px;display:inline-block;margin-top:8px;font-weight:600;max-width:100%;font-family:'Poppins',sans-serif}
+  .cursor{display:inline-block;width:8px;height:15px;background:#111;vertical-align:middle;animation:blink .7s infinite}
+  @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+  .welcome-box{background:rgba(255,255,255,.92);border:1px solid #ccc;border-radius:16px;padding:clamp(16px,4vw,26px);margin-top:14px;text-align:left;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .welcome-box h3{font-size:clamp(16px,4.5vw,19px);margin-bottom:8px;color:#111;font-family:'Poppins',sans-serif;font-weight:800;letter-spacing:.3px}
+  .welcome-box h3 span{color:#888}
+  .welcome-box p{font-size:clamp(13px,3.8vw,14.5px);line-height:1.8;color:#333;margin:0;font-family:'Inter',sans-serif}
+  .welcome-box p b{color:#000;font-weight:700}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(8px,2vw,12px);margin-top:14px;width:100%}
+  .stat{background:rgba(255,255,255,.92);border:1px solid #ccc;border-radius:14px;padding:18px 10px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .stat b{font-size:clamp(24px,6vw,30px);display:block;line-height:1;color:#111;font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-weight:400}
+  .stat small{color:#888;letter-spacing:2px;font-size:10px;font-weight:700;font-family:'Poppins',sans-serif}
+  .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px;width:100%}
+  .btn{display:flex;align-items:center;justify-content:center;padding:14px 10px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px;text-align:center;width:100%;font-family:'Poppins',sans-serif;letter-spacing:.5px}
+  .btn-black{background:#111;color:#fff}
+  .btn-white{background:#fff;color:#111;border:1px solid #aaa}
+  .contact-box{background:#fff;border:1px solid #ccc;border-radius:16px;padding:clamp(16px,4vw,22px);margin-top:14px;text-align:left;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .contact-box h3{font-size:17px;margin:0 0 4px 0;font-family:'Poppins',sans-serif;font-weight:800}
+  .contact-box p{font-size:13px;color:#666;margin:0 0 14px 0;font-family:'Inter',sans-serif}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;width:100%}
+  .contact-card{display:flex;align-items:center;gap:12px;background:#f8f8f8;border:1px solid #ddd;border-radius:12px;padding:14px;text-decoration:none;color:#111}
+  .contact-card:hover{background:#eee}
+  .contact-card b{font-size:13px;display:block;line-height:1.2;font-family:'Poppins',sans-serif;font-weight:700}
+  .contact-card small{font-size:11px;color:#777;font-family:'Inter',sans-serif}
+  .big-logo{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;flex-shrink:0;font-size:22px;box-shadow:0 5px 12px rgba(0,0,0,.18);font-family:'Poppins',sans-serif}
+  .big-logo.fb-logo{font-size:26px;letter-spacing:0}
+  .footer{margin-top:18px;font-size:10px;line-height:1.6;color:#777;font-family:'Inter',sans-serif;letter-spacing:.5px}
+  .members-box{background:#fff;border:1px solid #ccc;border-radius:16px;padding:clamp(16px,4vw,22px);margin-top:14px;text-align:left;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .members-box h3{font-size:17px;margin:0 0 4px 0;font-family:'Poppins',sans-serif;font-weight:800}
+  .members-box p{font-size:13px;color:#666;margin:0 0 14px 0;font-family:'Inter',sans-serif}
+  .members-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%}
+  .member-mini{background:#f8f8f8;border:1px solid #ddd;border-radius:14px;padding:14px;text-align:center;cursor:pointer}
+  .member-mini:hover{background:#eee;transform:translateY(-2px)}
+  .member-mini img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #111;display:block;margin:0 auto 8px auto;background:#ddd}
+  .member-mini b{font-size:14px;display:block;font-family:'Poppins',sans-serif;font-weight:700;letter-spacing:.3px}
+  .member-mini small{font-size:11px;color:#888;font-family:'Inter',sans-serif}
+  #overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .35s;z-index:2000}
+  #overlay.show{opacity:1;pointer-events:auto}
+  .flyBox{position:fixed;top:50%;left:50%;width:min(420px,92vw);max-height:85vh;background:#fff;z-index:2001;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow-y:auto;transform:translate(-50%,-50%) scale(.7) translateY(30px);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.2,.3,1), opacity .35s}
+  .flyBox.show{transform:translate(-50%,-50%) scale(1) translateY(0);opacity:1;pointer-events:auto}
+  .flyBox.flying-out{transform:translate(-50%,-50%) scale(.7) translateY(30px);opacity:0}
+  .side-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;border-radius:20px 20px 0 0}
+  .side-head h2{font-size:18px;margin:0;font-family:'Bebas Neue',sans-serif;letter-spacing:1.5px;font-weight:400}
+  .side-head h2 span{color:#888}
+  .close-btn{background:#111;color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
+  .side-body{padding:18px}
+  .side-body p{font-size:14px;line-height:1.8;color:#333;margin:0 0 12px 0;font-family:'Inter',sans-serif}
+  .side-card{background:#f2f2f2;border-left:4px solid #111;border-radius:10px;padding:14px;margin-top:12px}
+  .side-card b{font-size:13px;display:block;margin-bottom:4px;font-family:'Poppins',sans-serif;font-weight:700;letter-spacing:.3px}
+  .side-card span{font-size:13px;color:#333;line-height:1.6;display:block;font-family:'Inter',sans-serif}
+  .side-tag{display:inline-block;background:#111;color:#fff;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;font-family:'Poppins',sans-serif}
+  .flyBox.show .fly-item{animation:flyItem .5s cubic-bezier(.2,1.2,.3,1) both}
+  .flyBox.show .fly-item:nth-child(2){animation-delay:.08s}
+  .flyBox.show .fly-item:nth-child(3){animation-delay:.16s}
+  .flyBox.show .fly-item:nth-child(4){animation-delay:.24s}
+  @keyframes flyItem{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .member-card{display:flex;gap:14px;align-items:flex-start;background:#f8f8f8;border:1px solid #ddd;border-radius:16px;padding:16px;margin-bottom:14px}
+  .member-card img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #111;flex-shrink:0;background:#ddd}
+  .member-info{flex:1;min-width:0;text-align:left}
+  .member-info h3{font-size:20px;margin:0 0 2px 0;line-height:1.2;font-family:'Bebas Neue',sans-serif;letter-spacing:1px;font-weight:400}
+  .member-info .role{display:inline-block;background:#111;color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;letter-spacing:1px;font-weight:700;margin-bottom:8px;font-family:'Poppins',sans-serif}
+  .member-info p{font-size:13px;line-height:1.6;color:#444;margin:0;font-family:'Inter',sans-serif}
+  .member-info .quote-mini{margin-top:8px;font-style:italic;font-size:12px;color:#777;border-left:3px solid #111;padding-left:8px;font-family:'Inter',sans-serif}
+  .member-stats{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .member-stats span{background:#eee;border:1px solid #ddd;padding:5px 10px;border-radius:20px;font-size:10px;font-weight:700;font-family:'Poppins',sans-serif;letter-spacing:.3px}
+  .shirt-wrap{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#f2f2f2;border:1px solid #ddd}
+  .shirt-slide{display:none;width:100%;animation:slideIn .45s ease both}
+  .shirt-slide.active{display:block}
+  @keyframes slideIn{from{opacity:0;transform:translateX(30px) scale(.98)}to{opacity:1;transform:translateX(0) scale(1)}}
+  .shirt-slide img{width:100%;height:280px;object-fit:cover;display:block;background:#ddd}
+  .shirt-info{padding:14px;text-align:left}
+  .shirt-info h3{font-size:18px;margin:0;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+  .shirt-info p{font-size:13px;color:#666;margin:4px 0 0 0;line-height:1.6}
+  .shirt-price{display:inline-block;background:#111;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-top:10px;font-family:'Poppins',sans-serif;letter-spacing:.5px}
+  .slide-btn{position:absolute;top:130px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;border:none;font-size:16px;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
+  .slide-prev{left:10px}
+  .slide-next{right:10px}
+  .slide-dots{display:flex;justify-content:center;gap:8px;margin:12px 0 4px 0}
+  .dot{width:8px;height:8px;border-radius:50%;background:#ccc;cursor:pointer;border:none;padding:0}
+  .dot.active{background:#111;width:22px;border-radius:10px}
+  .slide-counter{text-align:center;font-size:11px;color:#888;font-family:'Poppins',sans-serif;letter-spacing:1px;margin-bottom:6px}
+  @media (max-width:750px){.links{display:none !important}.burger{display:block !important}}
+</style>
+</head>
+<body>
+
+<canvas id="rainCanvas"></canvas>
+<div id="overlay" onclick="closeAllFly()"></div>
+
+<div class="flyBox" id="box-who"><div class="side-head"><h2>WHO WE ARE <span>// RQNERO</span></h2><button class="close-btn" onclick="closeFly('box-who')">✕</button></div><div class="side-body"><span class="side-tag fly-item">WHO WE ARE</span><p class="fly-item" style="margin-top:14px"><b style="font-size:16px">We are not just a team. We are a family built on friendship.</b></p><p class="fly-item">We started as strangers who shared the same hobby, and along the way, we became brothers and sisters.</p><div class="side-card fly-item"><b>STARTED AS STRANGERS</b><span>We met through gaming, but we stayed because of friendship.</span></div></div></div>
+<div class="flyBox" id="box-bond"><div class="side-head"><h2>OUR BOND <span>// RQNERO</span></h2><button class="close-btn" onclick="closeFly('box-bond')">✕</button></div><div class="side-body"><span class="side-tag fly-item">OUR BOND</span><p class="fly-item" style="margin-top:14px"><b style="font-size:16px">What keeps us together is not the game, it's the friendship.</b></p><p class="fly-item">True friendship is not about how long you have known each other, but about who stayed when things got hard.</p><div class="side-card fly-item"><b>LOYALTY</b><span>We laugh together, we support each other, and we grow together.</span></div></div></div>
+<div class="flyBox" id="box-promise"><div class="side-head"><h2>OUR PROMISE <span>// RQNERO</span></h2><button class="close-btn" onclick="closeFly('box-promise')">✕</button></div><div class="side-body"><span class="side-tag fly-item">OUR PROMISE</span><p class="fly-item" style="margin-top:14px"><b style="font-size:16px">Once a friend, always family.</b></p><p class="fly-item">No matter where life takes us, RQNERO stays together.</p><div class="side-card fly-item"><b>FOREVER FAMILY</b><span>You are not just a member. You are a friend. You are family.</span></div></div></div>
+
+<div class="flyBox" id="box-member1">
+  <div class="side-head"><h2>RAKSHOT <span>// RQNERO</span></h2><button class="close-btn" onclick="closeFly('box-member1')">✕</button></div>
+  <div class="side-body">
+    <div class="member-card fly-item">
+      <img src="https://i.pravatar.cc/200?img=12" alt="RAKSHOT">
+      <div class="member-info">
+        <h3>RQNERO • RAKSHOT</h3>
+        <span class="role">FOUNDER • LEADER</span>
+        <p>He is the one who built RQNERO. Quiet but solid, always there whenever the team needs him. He is the one who makes everyone happy and fixes every problem.</p>
+        <div class="quote-mini">"Once a friend, always family."</div>
+      </div>
+    </div>
+    <div class="member-stats fly-item"><span>GAMER</span><span>LEADER</span><span>FOUNDER</span></div>
+    <div class="side-card fly-item"><b>ABOUT HIM</b><span>Loves ML and chill hangouts. Always the first one to invite everyone whenever there is a bonding.</span></div>
+  </div>
+</div>
+
+<div class="flyBox" id="box-member2">
+  <div class="side-head"><h2>ATE MAYA <span>// RQNERO</span></h2><button class="close-btn" onclick="closeFly('box-member2')">✕</button></div>
+  <div class="side-body">
+    <div class="member-card fly-item">
+      <img src="https://i.pravatar.cc/200?img=32" alt="Ate Maya">
+      <div class="member-info">
+        <h3>RQNERO • Ate Maya</h3>
+        <span class="role">CO-LEADER • ADMIN</span>
+        <p>She is the mother of the team. She takes care of everything, reminds everyone, and makes sure that no one is left behind in RQNERO.</p>
+        <div class="quote-mini">"No one is left behind."</div>
+      </div>
+    </div>
+    <div class="member-stats fly-item"><span>CHATTER</span><span>CARING</span><span>ADMIN</span></div>
+    <div class="side-card fly-item"><b>ABOUT HER</b><span>Always active in chat, replies fast, and always has a story to share.</span></div>
+  </div>
+</div>
+
+<div class="flyBox" id="box-member3">
+  <div class="side-head"><h2>BOSS J <span>// RQNERO</span></h2><button class="close-btn" onclick="closeFly('box-member3')">✕</button></div>
+  <div class="side-body">
+    <div class="member-card fly-item">
+      <img src="https://i.pravatar.cc/200?img=68" alt="Boss J">
+      <div class="member-info">
+        <h3>RQNERO • Boss J</h3>
+        <span class="role">CORE • MVP</span>
+        <p>He is the troublemaker but also the one who makes the team fun. It is never boring when he is around. Always full of jokes but solid when it comes to the game.</p>
+        <div class="quote-mini">"Just a game, but family forever."</div>
+      </div>
+    </div>
+    <div class="member-stats fly-item"><span>FUNNY</span><span>MVP</span><span>CLUTCH</span></div>
+    <div class="side-card fly-item"><b>ABOUT HIM</b><span>A clutch player, always carrying the team when the match gets crucial.</span></div>
+  </div>
+</div>
+
+<div class="flyBox" id="box-tshirts" style="width:min(440px,94vw)">
+  <div class="side-head"><h2>RQNERO TSHIRTS <span>// OFFICIAL</span></h2><button class="close-btn" onclick="closeFly('box-tshirts')">✕</button></div>
+  <div class="side-body">
+    <span class="side-tag fly-item">OFFICIAL RQNERO MERCH</span>
+    <p class="fly-item" style="margin-top:12px">Swipe or tap the arrows to see all RQNERO T-Shirts. Official merch for the family.</p>
+    <div class="shirt-wrap fly-item">
+      <div class="shirt-slide active">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80" alt="RQNERO Classic Black Tee">
+        <div class="shirt-info"><h3>RQNERO CLASSIC BLACK</h3><p>Classic black tee with RQNERO logo on chest. Premium cotton, comfortable for everyday wear.</p><span class="shirt-price">PHP 499 • S - XXL</span></div>
+      </div>
+      <div class="shirt-slide">
+        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&q=80" alt="RQNERO White Tee">
+        <div class="shirt-info"><h3>RQNERO WHITE EDITION</h3><p>Clean white edition. Minimal RQNERO TEAM print, perfect for bonding and meetups.</p><span class="shirt-price">PHP 499 • S - XXL</span></div>
+      </div>
+      <div class="shirt-slide">
+        <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=800&q=80" alt="RQNERO Family Tee">
+        <div class="shirt-info"><h3>RQNERO FAMILY TEE</h3><p>Family tee with "Once a friend, always family" print at the back. Limited edition.</p><span class="shirt-price">PHP 549 • S - XXL</span></div>
+      </div>
+      <button class="slide-btn slide-prev" onclick="changeSlide(-1)">‹</button>
+      <button class="slide-btn slide-next" onclick="changeSlide(1)">›</button>
+    </div>
+    <div class="slide-counter" id="slideCounter">1 / 3</div>
+    <div class="slide-dots">
+      <button class="dot active" onclick="goSlide(0)"></button>
+      <button class="dot" onclick="goSlide(1)"></button>
+      <button class="dot" onclick="goSlide(2)"></button>
+    </div>
+    <div class="side-card fly-item"><b>HOW TO ORDER</b><span>Message us on Facebook Page to order. Send your size and design. We will reply as fast as we can.</span></div>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="logo-circle logo-spin" style="width:110px;height:110px;font-size:30px">RQ</div>
+  <div style="margin-top:12px;letter-spacing:3px;font-size:12px;color:#555;font-weight:700;font-family:'Poppins',sans-serif">LOADING RQNERO SYSTEM...</div>
+  <div class="bar-wrap"><div class="bar" id="progress"></div></div>
+  <div id="percent" style="margin-top:10px;font-weight:bold;color:#111;font-family:'Poppins',sans-serif">0%</div>
+</div>
+
+<div id="main">
+  <div class="nav">
+    <div class="brand"><div class="logo-circle logo-spin-slow" style="width:32px;height:32px;font-size:12px;border-width:2px">RQ</div> RQNERO <span>TEAM</span></div>
+    <div class="links">
+      <div class="nav-item"><a href="#" onclick="closeAll(event)">HOME</a></div>
+      <div class="nav-item">
+        <a onclick="toggleNav(event,'navAbout')">ABOUT US <span style="font-size:9px">▼</span></a>
+        <div class="nav-drop" id="navAbout">
+          <a href="#" onclick="openFly(event,'box-who')"><span>Who We Are<small>Pop up in center</small></span></a>
+          <a href="#" onclick="openFly(event,'box-bond')"><span>Our Bond<small>Pop up in center</small></span></a>
+          <a href="#" onclick="openFly(event,'box-promise')"><span>Our Promise<small>Pop up in center</small></span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a onclick="toggleNav(event,'navMembers')">MEMBERS <span style="font-size:9px">▼</span></a>
+        <div class="nav-drop" id="navMembers">
+          <a href="#"><span>Team Leaders<small>Founders & Admins</small></span></a>
+          <a href="#" onclick="openFly(event,'box-member1')"><img src="https://i.pravatar.cc/100?img=12" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #111"><span>RAKSHOT<small>Founder • Leader</small></span></a>
+          <a href="#" onclick="openFly(event,'box-member2')"><img src="https://i.pravatar.cc/100?img=32" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #111"><span>Ate Maya<small>Co-Leader • Admin</small></span></a>
+          <a href="#" onclick="openFly(event,'box-member3')"><img src="https://i.pravatar.cc/100?img=68" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #111"><span>Boss J<small>Core • MVP</small></span></a>
+          <a href="#"><span>New Members<small>Welcome to the family</small></span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a onclick="toggleNav(event,'navContact')">CONTACT <span style="font-size:9px">▼</span></a>
+        <div class="nav-drop" id="navContact">
+          <a href="https://facebook.com" target="_blank"><span class="mini-logo fb-logo">f</span><span>Facebook Page<small>Message us on FB</small></span></a>
+          <a href="#" ><span class="mini-logo dc-logo">💬</span><span>Discord Server<small>Join our hangout</small></span></a>
+          <a href="mailto:rqnhero@gmail.com"><span class="mini-logo mail-logo">✉️</span><span>Email Us<small>rqnhero@gmail.com</small></span></a>
+        </div>
+      </div>
+    </div>
+    <button class="burger" onclick="document.getElementById('mmenu').classList.toggle('show')">☰</button>
+  </div>
+
+  <div class="mmenu" id="mmenu">
+    <div class="m-item"><a href="#">HOME</a></div>
+    <div class="m-item"><a onclick="toggleMobile(event,'mAbout')">ABOUT US <span>▼</span></a>
+      <div class="m-drop" id="mAbout">
+        <a href="#" onclick="openFly(event,'box-who')">
+          <span class="menu-icon icon-who">WA</span>
+          <span class="menu-text"><b>Who We Are</b><small>Our story of friendship</small></span>
+          <span class="menu-arrow">›</span>
+        </a>
+        <a href="#" onclick="openFly(event,'box-bond')">
+          <span class="menu-icon icon-bond">OB</span>
+          <span class="menu-text"><b>Our Bond</b><small>What keeps us together</small></span>
+          <span class="menu-arrow">›</span>
+        </a>
+        <a href="#" onclick="openFly(event,'box-promise')">
+          <span class="menu-icon icon-promise">OP</span>
+          <span class="menu-text"><b>Our Promise</b><small>We stay together forever</small></span>
+          <span class="menu-arrow">›</span>
+        </a>
+      </div>
+    </div>
+    <div class="m-item"><a onclick="toggleMobile(event,'mMembers')">MEMBERS <span>▼</span></a>
+      <div class="m-drop" id="mMembers">
+        <a href="#" onclick="openFly(event,'box-member1')">
+          <span class="menu-icon icon-member">RK</span>
+          <span class="menu-text"><b>RAKSHOT</b><small>Founder • Leader</small></span>
+          <span class="menu-arrow">›</span>
+        </a>
+        <a href="#" onclick="openFly(event,'box-member2')">
+          <span class="menu-icon icon-member">AM</span>
+          <span class="menu-text"><b>Ate Maya</b><small>Co-Leader • Admin</small></span>
+          <span class="menu-arrow">›</span>
+        </a>
+        <a href="#" onclick="openFly(event,'box-member3')">
+          <span class="menu-icon icon-member">BJ</span>
+          <span class="menu-text"><b>Boss J</b><small>Core • MVP</small></span>
+          <span class="menu-arrow">›</span>
+        </a>
+      </div>
+    </div>
+    <div class="m-item"><a onclick="toggleMobile(event,'mContact')">CONTACT <span>▼</span></a><div class="m-drop" id="mContact">
+      <a href="https://facebook.com" target="_blank"><span class="mini-logo fb-logo">f</span><span class="menu-text"><b>Facebook Page</b><small>Message us</small></span></a>
+      <a href="#"><span class="mini-logo dc-logo">💬</span><span class="menu-text"><b>Discord Server</b><small>Join our hangout</small></span></a>
+      <a href="mailto:rqnhero@gmail.com"><span class="mini-logo mail-logo">✉️</span><span class="menu-text"><b>Email Us</b><small>rqnhero@gmail.com</small></span></a>
+    </div></div>
+  </div>
+
+  <div class="wrap">
+    <span class="badge-grey">RQNERO OFFICIAL WEBSITE</span>
+    <h1>RQNERO <span>TEAM</span></h1>
+    <div><span id="typing"></span><span class="cursor"></span></div>
+
+    <div class="welcome-box">
+      <h3>WELCOME TO <span>RQNERO TEAM</span></h3>
+      <p><b>RQNERO TEAM</b> is not just a team. <b>We are a family built on friendship.</b></p>
+      <p style="margin-top:8px">We started as strangers who shared the same hobby, and along the way, we became brothers and sisters. Here, no one is left behind. We laugh together, we support each other, and we grow together — through good times and hard times.</p>
+      <p style="margin-top:8px">In RQNERO, you are not just a member. <b>You are a friend. You are family.</b> No toxicity, no hate — just real friendship, loyalty, and respect.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>120+</b><small>VISITORS</small></div>
+      <div class="stat"><b>1</b><small>FAMILY</small></div>
+      <div class="stat"><b>100%</b><small>LOYALTY</small></div>
+    </div>
+    <div class="btns">
+      <!-- PALITAN NA - RQNERO TSHIRTS -->
+      <a class="btn btn-black" href="#" onclick="openFly(event,'box-tshirts')">RQNERO TSHIRTS</a>
+      <a class="btn btn-white" href="#" onclick="openFly(event,'box-who')">WHO WE ARE</a>
+      <a class="btn btn-white" href="#" onclick="document.getElementById('contactBox').scrollIntoView({behavior:'smooth'})">CONTACT US</a>
+    </div>
+
+    <div class="members-box" id="membersBox">
+      <h3>OFFICIAL MEMBERS</h3>
+      <p>Tap the picture to see their profile.</p>
+      <div class="members-grid">
+        <div class="member-mini" onclick="openFly(event,'box-member1')">
+          <img src="https://i.pravatar.cc/200?img=12" alt="RAKSHOT">
+          <b>RAKSHOT</b><small>FOUNDER • LEADER</small>
+        </div>
+        <div class="member-mini" onclick="openFly(event,'box-member2')">
+          <img src="https://i.pravatar.cc/200?img=32" alt="Ate Maya">
+          <b>Ate Maya</b><small>CO-LEADER • ADMIN</small>
+        </div>
+        <div class="member-mini" onclick="openFly(event,'box-member3')">
+          <img src="https://i.pravatar.cc/200?img=68" alt="Boss J">
+          <b>Boss J</b><small>CORE • MVP</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-box" id="contactBox">
+      <h3>CONTACT US</h3>
+      <p>Message us anytime. We reply as fast as we can.</p>
+      <div class="contact-grid">
+        <a class="contact-card" href="https://facebook.com" target="_blank"><span class="big-logo fb-logo">f</span><span><b>Facebook</b><small>RQNERO TEAM Page</small></span></a>
+        <a class="contact-card" href="#" ><span class="big-logo dc-logo">💬</span><span><b>Discord</b><small>Join our server</small></span></a>
+        <a class="contact-card" href="mailto:rqnhero@gmail.com"><span class="big-logo mail-logo">✉️</span><span><b>Email</b><small>rqnhero@gmail.com</small></span></a>
+      </div>
+    </div>
+    <div class="footer">© 2026 RQNERO TEAM // RQNERO TSHIRTS<br>BOOTSTRAP 5 • OFFLINE READY • DESKTOP + ANDROID</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  var currentFly = null;
+  function openFly(e,id){
+    if(e) e.preventDefault();
+    document.querySelectorAll('.nav-drop').forEach(function(m){m.classList.remove('show')});
+    document.getElementById('mmenu').classList.remove('show');
+    document.querySelectorAll('.flyBox').forEach(function(b){ b.classList.remove('show','flying-out'); });
+    var box = document.getElementById(id);
+    setTimeout(function(){ box.classList.add('show'); }, 30);
+    document.getElementById('overlay').classList.add('show');
+    currentFly = id;
+  }
+  function closeFly(id){
+    var box = document.getElementById(id);
+    box.classList.add('flying-out');
+    document.getElementById('overlay').classList.remove('show');
+    setTimeout(function(){ box.classList.remove('show','flying-out'); }, 450);
+    currentFly = null;
+  }
+  function closeAllFly(){ if(currentFly) closeFly(currentFly); else { document.querySelectorAll('.flyBox').forEach(function(b){ b.classList.remove('show'); }); document.getElementById('overlay').classList.remove('show'); } }
+  var shirtIndex = 0;
+  function showSlide(n){
+    var slides = document.querySelectorAll('.shirt-slide');
+    var dots = document.querySelectorAll('.dot');
+    if(n >= slides.length) shirtIndex = 0;
+    if(n < 0) shirtIndex = slides.length - 1;
+    slides.forEach(function(s){ s.classList.remove('active'); });
+    dots.forEach(function(d){ d.classList.remove('active'); });
+    slides[shirtIndex].classList.add('active');
+    dots[shirtIndex].classList.add('active');
+    document.getElementById('slideCounter').textContent = (shirtIndex + 1) + ' / ' + slides.length;
+  }
+  function changeSlide(n){ shirtIndex += n; showSlide(shirtIndex); }
+  function goSlide(n){ shirtIndex = n; showSlide(shirtIndex); }
+  function toggleNav(e,id){ e.preventDefault(); e.stopPropagation(); var t=document.getElementById(id); var was=t.classList.contains('show'); document.querySelectorAll('.nav-drop').forEach(function(m){m.classList.remove('show')}); if(!was) t.classList.add('show'); }
+  function toggleMobile(e,id){ e.preventDefault(); e.stopPropagation(); document.getElementById(id).classList.toggle('show'); }
+  function closeAll(e){ if(e) e.preventDefault(); document.querySelectorAll('.nav-drop').forEach(function(m){m.classList.remove('show')}); }
+  document.addEventListener('click',function(){ document.querySelectorAll('.nav-drop').forEach(function(m){m.classList.remove('show')}); });
+  var canvas = document.getElementById('rainCanvas');
+  var ctx = canvas.getContext('2d');
+  var drops = [];
+  function resizeRain(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resizeRain); resizeRain();
+  function makeDrop(init){ return { x: Math.random()*canvas.width, y: init ? Math.random()*canvas.height : -20, len: 12 + Math.random()*22, speed: 6 + Math.random()*7, opacity: 0.15 + Math.random()*0.35, width: 0.6 + Math.random()*0.8 }; }
+  for(var i=0;i<130;i++){ drops.push(makeDrop(true)); }
+  function drawRain(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(var i=0;i<drops.length;i++){
+      var d = drops[i];
+      ctx.beginPath(); ctx.strokeStyle = 'rgba(80,80,80,'+d.opacity+')'; ctx.lineWidth = d.width;
+      ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + d.len); ctx.stroke();
+      d.y += d.speed; d.x -= 0.6;
+      if(d.y > canvas.height){ drops[i] = makeDrop(false); }
+    }
+    requestAnimationFrame(drawRain);
+  }
+  drawRain();
+  var fullText = "Welcome to the family. Where friendship never ends.";
+  var ti = 0, tStarted = false;
+  function startTyping(){ if(tStarted) return; tStarted = true; ti = 0; document.getElementById('typing').textContent = ""; var t=setInterval(function(){ document.getElementById('typing').textContent += fullText[ti]; ti++; if(ti >= fullText.length) clearInterval(t); }, 45); }
+  setTimeout(function(){ document.getElementById('loader').classList.add('hide'); document.getElementById('main').classList.add('show'); startTyping(); },4000);
+  var p=0, bar=document.getElementById('progress'), pct=document.getElementById('percent');
+  var timer=setInterval(function(){ p+=12; if(p>=100){ p=100; clearInterval(timer); setTimeout(function(){ document.getElementById('loader').classList.add('hide'); document.getElementById('main').classList.add('show'); startTyping(); },400); } bar.style.width=p+'%'; pct.textContent=p+'%'; },150);
+</script>
+</body>
+</html>
